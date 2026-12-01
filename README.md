@@ -63,3 +63,41 @@ Output:
 
 Christopher Adade
 Cybersecurity Student
+
+
+
+
+## Repository Contents
+
+| File | Description |
+|------|-------------|
+| README.md | Project documentation |
+| ai-soc-analyst-workflow.json | Exported n8n workflow |
+| workflow.png.png | Workflow architecture screenshot |
+
+## How to Use
+
+1. Install n8n.
+2. Import `ai-soc-analyst-workflow.json`.
+3. Configure Google Gemini API credentials.
+4. Run the workflow with a security alert input.
+5. Review the generated SOC analysis report.
+
+## Learning Outcomes
+
+This project demonstrates:
+
+- Security Operations Center (SOC) workflows
+- AI-assisted incident analysis
+- MITRE ATT&CK mapping
+- Prompt engineering
+- Workflow automation with n8n
+- Integration with Google Gemini
+
+## Future Improvements
+
+- Integrate with SIEM platforms
+- Real-time alert ingestion
+- Threat intelligence enrichment
+- Slack or Teams notifications
+- Automated incident ticket creation
