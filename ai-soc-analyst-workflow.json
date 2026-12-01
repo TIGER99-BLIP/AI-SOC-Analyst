@@ -1,0 +1,122 @@
+{
+  "name": "AI-SOC-Analyst",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4cf26dd3-ef00-4124-9211-a440ef8c07fd",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7606f042-fefb-4ddc-b69a-2bcadf644cee",
+              "name": "alert",
+              "value": "Multiple failed login attempts detected from IP 192.168.1.100 against administrator account.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "97086137-1496-463a-98cf-8c616c8fad81",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a Tier 2 SOC Analyst\n\nAnalyze this security alert:\n\n{{ $json.alert }}\n\nReturning the response in the following format:\n\nSeverity:\nAttack Type:\nMITRE ATT&CK:\nWhy It Matters:\nInvesttigation Steps: \nRecommended Actions:\nFalse Positive Possibilities",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "05c5fcba-4361-4ca0-b64a-e3e83db75238",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        320,
+        208
+      ],
+      "id": "2b864fc7-2372-4fe5-b8d9-8ea779de6b8b",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "WSzZDjaYrFKgYqR0",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "5b5eda6c-553f-40f0-91a1-778bb6314509",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f65d7bfd46586d416a17ebad0ae13c75ec293c7bc0286e11cd318a68031803fa"
+  },
+  "nodeGroups": [],
+  "id": "yl23pTrsjxCWkpYY",
+  "tags": []
+}
